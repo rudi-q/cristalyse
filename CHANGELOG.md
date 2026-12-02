@@ -1,6 +1,16 @@
 # Changelog
 
-## 1.18.0 - 2026-11-23
+## 2.0.0 - 2026-11-23
+
+> ### 💥 Breaking changes
+>
+> This is a major release because some apps may need small changes:
+>
+> 1. **Tooltips are no longer wrapped in `Material`.** Custom tooltip builders that use Material-only widgets need a `Material` ancestor. See the migration note below; the new `TooltipConfig.wrapper` makes it a one-line change.
+> 2. **Default theme colors are plain `Color` values** instead of `MaterialColor` swatches. They render identically, but no longer compare equal (`==`) to `Colors.*` and cannot be cast to `MaterialColor`.
+> 3. **Minimum supported version is now Flutter 3.27 / Dart 3.6.** Cristalyse already needed this in practice; older SDKs now get a clear pub error instead of a compile failure, and keep resolving 1.17.x.
+>
+> To upgrade, change your constraint to `cristalyse: ^2.0.0`.
 
 > ### ⚠️ Action may be required: custom tooltips using Material widgets
 >
@@ -14,7 +24,7 @@
 >       title: Text(point.getDisplayValue('revenue')),
 >     ));
 >
-> // After (1.18.0)
+> // After (2.0.0)
 > chart.tooltip((point) => Material(
 >       type: MaterialType.transparency,
 >       child: ListTile(
@@ -23,7 +33,7 @@
 >     ));
 > ```
 >
-> **Or, new in 1.18.0:** set the wrapper once on `TooltipConfig` instead of in each builder:
+> **Or, new in 2.0.0:** set the wrapper once on `TooltipConfig` instead of in each builder:
 >
 > ```dart
 > chart.interaction(

@@ -91,7 +91,7 @@ void main() {
       );
 
       // The background container sits inside the wrapper, matching where the
-      // Material wrapper used to be before 1.18.0.
+      // Material wrapper used to be before 2.0.0.
       final container = find.byWidgetPredicate(
         (widget) =>
             widget is Container &&
