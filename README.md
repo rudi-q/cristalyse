@@ -12,7 +12,7 @@
 </p>
 
 
-[![Flutter support](https://img.shields.io/badge/Flutter-3.13%2B-2cacbf?logo=flutter&logoColor=white&labelColor=145261)](https://flutter.dev/)
+[![Flutter support](https://img.shields.io/badge/Flutter-3.27%2B-2cacbf?logo=flutter&logoColor=white&labelColor=145261)](https://flutter.dev/)
 [![Dart support](https://img.shields.io/badge/Dart-3.3.0%2B-2cacbf?logo=dart&logoColor=white&labelColor=145261)](https://dart.dev/)
 [![pub package](https://img.shields.io/pub/v/cristalyse.svg?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse)
 [![pub points](https://img.shields.io/pub/points/cristalyse?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse/score)
@@ -1132,7 +1132,7 @@ We're shipping progressively! Each release adds new visualization types while ma
 - ✅ **v1.15.0** - **Zoom & pan interactions** with pinch gestures, scroll wheel support, and floating zoom buttons for multi-touch and desktop platforms
 - ✅ **v1.16.0** - **Integer-only ticks** for continuous scales, ensuring clean integer values for count data
 - ✅ **v1.17.0** - **Bar chart positive/negative value styling** with smart rounded corners (`roundOutwardEdges`) and conditional colors (`positiveColor`/`negativeColor`) for financial charts and variance analysis
-- ✅ **v1.18.0** - **Material-free library code** for Flutter 3.50+, removing the deprecated `package:flutter/material.dart` import from the package with no change to rendering or the minimum supported Flutter version
+- ✅ **v1.18.0** - **Material-free library code** for Flutter 3.50+, removing the deprecated `package:flutter/material.dart` import from the package with no change to rendering, and an accurate minimum of Flutter 3.27
 
 ## Support This Project
 

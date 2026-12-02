@@ -30,7 +30,7 @@
 **Material-Free Library Code:**
 - **Removed the deprecated Material import:** Flutter 3.50 deprecates `package:flutter/material.dart` in favor of the separate `material_ui` package. Cristalyse's library code now depends only on `package:flutter/widgets.dart`, which clears the resulting `deprecated_member_use` analyzer warnings and restores the full pub.dev static analysis score.
 - **Same Look:** Built-in themes, palettes, and default colors use the exact same color values as before, so charts render identically.
-- **No SDK Bump:** The minimum supported Flutter version is unchanged — apps using Cristalyse don't need `material_ui`.
+- **Accurate Minimum Version:** The minimum supported version is now **Flutter 3.27 / Dart 3.6**. Cristalyse already relied on `Color.withValues` (added in Flutter 3.27), so older versions could install the package but failed to compile; pub now reports this clearly instead. Apps using Cristalyse don't need `material_ui`.
 - **Tests & Example App:** The test suite and example app now import `package:material_ui` and `package:cupertino_ui`. `material_ui` is only a dev dependency, so this doesn't affect your app; running the tests or the example app requires Flutter 3.47+.
 
 **Behavior Notes:**
@@ -41,7 +41,7 @@
 **Quality Assurance:**
 - 302 tests pass, including new keyboard and pointer tests for the zoom buttons.
 - Zero analyzer issues across the package on Flutter 3.50.
-- CI now runs on Flutter 3.50.1.
+- CI now runs on Flutter 3.50.1, plus a new job that builds the package as a consumer on the minimum supported version (Flutter 3.27.0).
 - No public API changes (no classes, methods, or parameter types changed).
 
 ---
