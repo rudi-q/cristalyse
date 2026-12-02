@@ -1064,6 +1064,7 @@ extension TooltipConfigExtension on TooltipConfig {
     Color? textColor,
     double? borderRadius,
     BoxShadow? shadow,
+    TooltipWrapper? wrapper,
   }) {
     return TooltipConfig(
       builder: builder ?? this.builder,
@@ -1075,6 +1076,7 @@ extension TooltipConfigExtension on TooltipConfig {
       textColor: textColor ?? this.textColor,
       borderRadius: borderRadius ?? this.borderRadius,
       shadow: shadow ?? this.shadow,
+      wrapper: wrapper ?? this.wrapper,
     );
   }
 }

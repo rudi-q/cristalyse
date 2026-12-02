@@ -23,6 +23,20 @@
 >     ));
 > ```
 >
+> **Or, new in 1.18.0:** set the wrapper once on `TooltipConfig` instead of in each builder:
+>
+> ```dart
+> chart.interaction(
+>   tooltip: TooltipConfig(
+>     builder: myTooltipBuilder,
+>     wrapper: (context, child) => Material(
+>       type: MaterialType.transparency,
+>       child: child,
+>     ),
+>   ),
+> );
+> ```
+>
 > Tooltips built from plain widgets (`Text`, `Row`, `Column`, `Icon`, `Container`, etc.) and the built-in `DefaultTooltips` are **not affected**, and text styling is unchanged.
 
 #### 🔧 Flutter 3.50 Compatibility
@@ -38,11 +52,14 @@
 - **Default colors** (for example `ChartTheme.defaultTheme().primaryColor`) are now plain `Color` values rather than `MaterialColor` swatches. They are visually identical but no longer compare equal (`==`) to `Colors.*` constants.
 - **Tooltips** are no longer wrapped in a transparent `Material`. See the ⚠️ note at the top of this release.
 
+**New API:**
+- **`TooltipConfig.wrapper`:** An optional `Widget Function(BuildContext context, Widget child)` applied around the whole tooltip, in the same place the `Material` wrapper used to be. Use it to provide a `Material` ancestor (or a `Theme`, `DefaultTextStyle`, etc.) once for all tooltips. It is also supported by `TooltipConfig.copyWith`, and `chart.tooltip(builder, config: ...)` keeps it.
+
 **Quality Assurance:**
-- 302 tests pass, including new keyboard and pointer tests for the zoom buttons.
+- 308 tests pass, including new keyboard and pointer tests for the zoom buttons and tests for `TooltipConfig.wrapper`.
 - Zero analyzer issues across the package on Flutter 3.50.
 - CI now runs on Flutter 3.50.1, plus a new job that builds the package as a consumer on the minimum supported version (Flutter 3.27.0).
-- No public API changes (no classes, methods, or parameter types changed).
+- No breaking API changes: the only API addition is the optional `TooltipConfig.wrapper` parameter.
 
 ---
 

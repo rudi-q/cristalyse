@@ -33,6 +33,28 @@ class TooltipConfig {
   final double borderRadius;
   final BoxShadow? shadow;
 
+  /// Optional wrapper applied around the whole tooltip (including its
+  /// background container).
+  ///
+  /// Tooltips are shown in an [Overlay] and have no `Material` ancestor. If
+  /// your [builder] uses widgets that need one (such as `ListTile`, `Chip`,
+  /// `InkWell`, or `TextField`), provide it here once instead of in every
+  /// builder:
+  ///
+  /// ```dart
+  /// TooltipConfig(
+  ///   builder: myTooltipBuilder,
+  ///   wrapper: (context, child) => Material(
+  ///     type: MaterialType.transparency,
+  ///     child: child,
+  ///   ),
+  /// )
+  /// ```
+  ///
+  /// It can also be used to provide other ancestors, such as a `Theme` or
+  /// `DefaultTextStyle`.
+  final TooltipWrapper? wrapper;
+
   const TooltipConfig({
     this.builder,
     this.showDelay = const Duration(milliseconds: 100),
@@ -43,6 +65,7 @@ class TooltipConfig {
     this.textColor = const Color(0xFFFFFFFF),
     this.borderRadius = 4.0,
     this.shadow,
+    this.wrapper,
   });
 
   static TooltipConfig get defaultConfig => const TooltipConfig(
@@ -120,6 +143,7 @@ class DataPointInfo {
 
 /// Callback typedefs for interaction events
 typedef TooltipBuilder = Widget Function(DataPointInfo point);
+typedef TooltipWrapper = Widget Function(BuildContext context, Widget child);
 typedef HoverCallback = void Function(DataPointInfo? point);
 typedef ClickCallback = void Function(DataPointInfo point);
 typedef PanCallback = void Function(PanInfo info);

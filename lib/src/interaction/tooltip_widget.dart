@@ -258,11 +258,15 @@ class _TooltipPositioned extends AnimatedWidget {
         child: AnimatedBuilder(
           animation: Listenable.merge([fadeAnimation, scaleAnimation]),
           builder: (context, child) {
+            final Widget tooltip = _TooltipContainer(
+              config: config,
+              child: this.child,
+            );
             return Opacity(
               opacity: fadeAnimation.value,
               child: Transform.scale(
                 scale: scaleAnimation.value,
-                child: _TooltipContainer(config: config, child: this.child),
+                child: config.wrapper?.call(context, tooltip) ?? tooltip,
               ),
             );
           },

@@ -121,6 +121,24 @@ CristalyseChart()
   .build()
 ```
 
+### Material Widgets in Tooltips
+
+Tooltips are shown in an overlay without a `Material` ancestor. If your tooltip builder uses widgets that need one (such as `ListTile`, `Chip`, `InkWell`, or `TextField`), provide it once with `wrapper`:
+
+```dart
+TooltipConfig(
+  builder: (point) => ListTile(
+    title: Text(point.getDisplayValue('revenue')),
+  ),
+  wrapper: (context, child) => Material(
+    type: MaterialType.transparency,
+    child: child,
+  ),
+)
+```
+
+`wrapper` is applied around the whole tooltip, including its background, so you can also use it to provide a `Theme` or `DefaultTextStyle`.
+
 ## Hover Interactions
 
 ### Basic Hover Detection

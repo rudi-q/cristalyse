@@ -29,6 +29,20 @@ Stay informed about the latest features, improvements, and fixes in Cristalyse.
       ));
   ```
 
+  **Or, new in 1.18.0:** set it once for all tooltips with `TooltipConfig.wrapper`:
+
+  ```dart
+  chart.interaction(
+    tooltip: TooltipConfig(
+      builder: myTooltipBuilder,
+      wrapper: (context, child) => Material(
+        type: MaterialType.transparency,
+        child: child,
+      ),
+    ),
+  );
+  ```
+
   Tooltips built from plain widgets (`Text`, `Row`, `Column`, `Icon`, `Container`, etc.) and the built-in `DefaultTooltips` are not affected.
   </Warning>
 
@@ -48,9 +62,9 @@ Stay informed about the latest features, improvements, and fixes in Cristalyse.
   - Tooltips are no longer wrapped in a transparent `Material`. See the warning at the top of this release.
   
   **Quality Assurance:**
-  - 302 tests pass, including new keyboard and pointer tests for the zoom buttons.
+  - 308 tests pass, including new keyboard and pointer tests for the zoom buttons and tests for `TooltipConfig.wrapper`.
   - Zero analyzer issues across the package on Flutter 3.50.
-  - No public API changes.
+  - No breaking API changes: the only addition is the optional `TooltipConfig.wrapper`.
 </Update>
 
 <Update label="November 23, 2026" description="v1.17.7">
