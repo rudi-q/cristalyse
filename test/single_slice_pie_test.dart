@@ -59,13 +59,13 @@ void main() {
   ];
 
   AnimatedChartPainter buildPainter(double innerRadius) => AnimatedChartPainter(
-        data: singleSlice,
-        pieCategoryColumn: 'category',
-        pieValueColumn: 'value',
-        geometries: [PieGeometry(innerRadius: innerRadius)],
-        theme: ChartTheme.defaultTheme(),
-        animationProgress: 1.0,
-      );
+    data: singleSlice,
+    pieCategoryColumn: 'category',
+    pieValueColumn: 'value',
+    geometries: [PieGeometry(innerRadius: innerRadius)],
+    theme: ChartTheme.defaultTheme(),
+    animationProgress: 1.0,
+  );
 
   testWidgets(
     'single-slice pie stays visible when the enter animation completes',
