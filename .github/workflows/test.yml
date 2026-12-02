@@ -63,7 +63,11 @@ jobs:
       run: |
         flutter create --platforms=web --project-name consumer "$RUNNER_TEMP/consumer"
         cd "$RUNNER_TEMP/consumer"
-        flutter pub add "cristalyse:{\"path\":\"$GITHUB_WORKSPACE\"}"
+        # Add a path dependency by editing pubspec.yaml directly; older pub
+        # versions do not support the `pub add name:{"path":...}` syntax.
+        sed -i "/^dependencies:/a\  cristalyse:\n    path: $GITHUB_WORKSPACE" pubspec.yaml
+        flutter pub get
+        grep -A1 "^  cristalyse:" pubspec.yaml
         rm -f test/widget_test.dart
         cat > lib/main.dart <<'DART'
         import 'package:cristalyse/cristalyse.dart';
