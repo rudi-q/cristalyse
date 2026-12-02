@@ -2533,7 +2533,7 @@ class AnimatedChartPainter extends CustomPainter {
           // Use black text for normalized values < 15%, otherwise use brightness-based logic
           final textColor = normalizedValue < 0.15
               ? Color(0xFF000000)
-              : (_estimateBrightnessForColor(cellColor) == Brightness.dark
+              : (_isDarkColor(cellColor)
                   ? Color(0xFFFFFFFF)
                   : Color(0xFF000000));
 
@@ -4078,13 +4078,15 @@ class _LabelDimensions {
   });
 }
 
-/// Estimates whether [color] is light or dark, matching Material's
-/// `ThemeData.estimateBrightnessForColor` without importing Material.
-Brightness _estimateBrightnessForColor(Color color) {
+/// Whether [color] is dark, matching Material's
+/// `ThemeData.estimateBrightnessForColor(color) == Brightness.dark` without
+/// importing Material.
+///
+/// Returns a bool rather than `Brightness` because `package:flutter/widgets.dart`
+/// only exports `Brightness` on newer Flutter versions (not on 3.27, the
+/// minimum supported version).
+bool _isDarkColor(Color color) {
   final relativeLuminance = color.computeLuminance();
   const kThreshold = 0.15;
-  if ((relativeLuminance + 0.05) * (relativeLuminance + 0.05) > kThreshold) {
-    return Brightness.light;
-  }
-  return Brightness.dark;
+  return (relativeLuminance + 0.05) * (relativeLuminance + 0.05) <= kThreshold;
 }
