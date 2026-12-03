@@ -200,12 +200,16 @@ class _ChartPainter extends CustomPainter {
     LinearScale xScale,
     LinearScale yScale,
   ) {
+    final drawVertical = theme.showVerticalGridLines;
+    final drawHorizontal = theme.showHorizontalGridLines;
+    if (!drawVertical && !drawHorizontal) return;
+
     final paint = Paint()
       ..color = theme.gridColor
       ..strokeWidth = theme.gridWidth;
 
     // Vertical grid lines
-    final xTicks = xScale.getTicks();
+    final xTicks = drawVertical ? xScale.getTicks() : const <dynamic>[];
     for (final tick in xTicks) {
       final x = plotArea.left + xScale.scale(tick);
       canvas.drawLine(
@@ -216,7 +220,7 @@ class _ChartPainter extends CustomPainter {
     }
 
     // Horizontal grid lines
-    final yTicks = yScale.getTicks();
+    final yTicks = drawHorizontal ? yScale.getTicks() : const <dynamic>[];
     for (final tick in yTicks) {
       final y = plotArea.top + yScale.scale(tick);
       canvas.drawLine(

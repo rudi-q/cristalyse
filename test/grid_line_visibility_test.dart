@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:cristalyse/cristalyse.dart';
 import 'package:cristalyse/src/widgets/animated_chart_painter.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -124,5 +125,71 @@ void main() {
     final copy = hidden.copyWith(gridWidth: 2);
     expect(copy.showVerticalGridLines, isFalse);
     expect(copy.showHorizontalGridLines, isFalse);
+  });
+
+  group('CristalyseChartWidget', () {
+    Future<Uint8List> renderWidget(
+        WidgetTester tester, ChartTheme theme) async {
+      const key = Key('chart');
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: RepaintBoundary(
+              key: key,
+              child: SizedBox(
+                width: size.width,
+                height: size.height,
+                child: CristalyseChartWidget(
+                  data: data,
+                  xColumn: 'x',
+                  yColumn: 'y',
+                  geometries: [PointGeometry(color: const Color(0xFF00AA00))],
+                  theme: theme,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final boundary =
+          tester.renderObject(find.byKey(key)) as RenderRepaintBoundary;
+      return (await tester.runAsync(() async {
+        final image = await boundary.toImage();
+        final bytes =
+            await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+        image.dispose();
+        return bytes!.buffer.asUint8List();
+      }))!;
+    }
+
+    testWidgets('draws both grid directions by default', (tester) async {
+      final grid = gridPixels(await renderWidget(tester, theme()));
+      expect(grid.xs.length, greaterThan(100));
+      expect(grid.ys.length, greaterThan(100));
+    });
+
+    testWidgets('respects showHorizontalGridLines: false', (tester) async {
+      final grid =
+          gridPixels(await renderWidget(tester, theme(horizontal: false)));
+      expect(grid.ys.length, greaterThan(100), reason: 'vertical lines remain');
+      expect(grid.xs.length, lessThan(40),
+          reason: 'only vertical line positions, got ${grid.xs.length}');
+    });
+
+    testWidgets('respects showVerticalGridLines: false', (tester) async {
+      final grid =
+          gridPixels(await renderWidget(tester, theme(vertical: false)));
+      expect(grid.xs.length, greaterThan(100),
+          reason: 'horizontal lines remain');
+      expect(grid.ys.length, lessThan(40),
+          reason: 'only horizontal line positions, got ${grid.ys.length}');
+    });
+
+    testWidgets('hiding both removes the grid entirely', (tester) async {
+      final grid = gridPixels(await renderWidget(
+          tester, theme(vertical: false, horizontal: false)));
+      expect(grid.xs, isEmpty);
+    });
   });
 }
