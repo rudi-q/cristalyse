@@ -29,7 +29,7 @@ CristalyseChart()
 
 **Quality Assurance:**
 - New pixel-based regression tests for each grid visibility combination and for transparent grid colors.
-- __TESTCOUNT__ tests pass.
+- 322 tests pass.
 - No breaking API changes: the new options are optional and grid lines are shown by default, as before.
 
 ---
