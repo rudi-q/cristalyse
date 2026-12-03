@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.1.0 - 2026-12-03
+
+#### ✨ New Features
+
+**Grid Line Visibility Controls** (resolves [#96](https://github.com/rudi-q/cristalyse/issues/96)):
+- **Hide grid lines per direction:** New `ChartTheme` options `showVerticalGridLines` and `showHorizontalGridLines` (both default to `true`) let you hide either set of grid lines — or both — without touching colors or widths.
+- **Works with `copyWith`:** Toggle them on any built-in or custom theme:
+
+```dart
+CristalyseChart()
+  .data(data)
+  .mapping(x: 'month', y: 'revenue')
+  .geomBar()
+  .theme(ChartTheme.defaultTheme().copyWith(
+    showHorizontalGridLines: false, // keep only vertical grid lines
+  ))
+  .build();
+```
+
+- **Applies to both chart widgets:** Respected by charts built with `CristalyseChart().build()` and by `CristalyseChartWidget`.
+
+#### 🐛 Bug Fixes
+
+**Transparent Grid Color Fix:**
+- **`Colors.transparent` no longer renders black:** The grid's fade-in animation replaced the grid color's alpha instead of scaling it, so a transparent `gridColor` was drawn as semi-transparent black lines. Grid colors now keep their own transparency.
+- **What changes visually:** Opaque grid colors (including all built-in themes) look exactly as before. A custom **semi-transparent** `gridColor` now renders at its own opacity scaled by the fade-in, so it appears lighter than in 2.0.x, which ignored its alpha.
+
+**Quality Assurance:**
+- New pixel-based regression tests for each grid visibility combination and for transparent grid colors.
+- 322 tests pass.
+- No breaking API changes: the new options are optional and grid lines are shown by default, as before.
+
+---
+
 ## 2.0.1 - 2026-12-03
 
 #### 🐛 Bug Fixes
