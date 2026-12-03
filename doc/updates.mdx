@@ -12,6 +12,71 @@ seo:
 
 Stay informed about the latest features, improvements, and fixes in Cristalyse.
 
+<Update label="December 3, 2026" description="v2.0.0">
+  <Warning>
+  **Breaking changes: this is a major release**
+
+  1. **Tooltips are no longer wrapped in `Material`.** Custom tooltip builders that use Material-only widgets need a `Material` ancestor (see below; `TooltipConfig.wrapper` makes it a one-line change).
+  2. **Default theme colors are plain `Color` values** instead of `MaterialColor` swatches. They look identical but no longer compare equal (`==`) to `Colors.*` and cannot be cast to `MaterialColor`.
+  3. **Minimum supported version is now Flutter 3.27 / Dart 3.6.** Older SDKs keep resolving 1.17.x.
+
+  To upgrade, change your constraint to `cristalyse: ^2.0.0`.
+  </Warning>
+
+  <Warning>
+  **Action may be required: custom tooltips using Material widgets**
+
+  Tooltips are **no longer wrapped in a `Material` widget**. If your custom tooltip builder uses widgets that need a `Material` ancestor (such as `ListTile`, `Chip`, `InkWell`, or `TextField`), Flutter will throw *"No Material widget found"* when the tooltip appears.
+
+  **Fix:** wrap your tooltip content in a `Material`:
+
+  ```dart
+  chart.tooltip((point) => Material(
+        type: MaterialType.transparency,
+        child: ListTile(
+          title: Text(point.getDisplayValue('revenue')),
+        ),
+      ));
+  ```
+
+  **Or, new in 2.0.0:** set it once for all tooltips with `TooltipConfig.wrapper`:
+
+  ```dart
+  chart.interaction(
+    tooltip: TooltipConfig(
+      builder: myTooltipBuilder,
+      wrapper: (context, child) => Material(
+        type: MaterialType.transparency,
+        child: child,
+      ),
+    ),
+  );
+  ```
+
+  Tooltips built from plain widgets (`Text`, `Row`, `Column`, `Icon`, `Container`, etc.) and the built-in `DefaultTooltips` are not affected.
+  </Warning>
+
+  ### 🔧 Flutter 3.50 Compatibility
+  
+  **Ready for the Material split!**
+  
+  **What changed:**
+  - **No more deprecated Material import:** Flutter 3.50 deprecates `package:flutter/material.dart`. Cristalyse's library code now uses only `package:flutter/widgets.dart`, so your projects no longer inherit deprecation warnings from the package.
+  - **Pixel-identical charts:** Built-in themes, palettes, and default colors keep the exact same values.
+  - **Accurate minimum version:** Cristalyse now declares **Flutter 3.27+ / Dart 3.6+**, which it already needed in practice (`Color.withValues`). Older versions now get a clear pub error instead of a compile failure. Your app doesn't need `material_ui`.
+  - **Tests & example app:** Migrated to `package:material_ui` and `package:cupertino_ui` (dev-only, no impact on your app). Running them requires Flutter 3.47+.
+  
+  **Behavior notes:**
+  - Zoom buttons look and work the same, including keyboard focus and Enter/Space activation, but show a focus ring instead of a tap ripple.
+  - Default colors are plain `Color` values, so they no longer compare equal (`==`) to `Colors.*` constants, though they look identical.
+  - Tooltips are no longer wrapped in a transparent `Material`. See the warning at the top of this release.
+  
+  **Quality Assurance:**
+  - 308 tests pass, including new keyboard and pointer tests for the zoom buttons and tests for `TooltipConfig.wrapper`.
+  - Zero analyzer issues across the package on Flutter 3.50.
+  - No breaking API changes: the only addition is the optional `TooltipConfig.wrapper`.
+</Update>
+
 <Update label="November 23, 2026" description="v1.17.7">
   **Authored by [@dmitriy-bty](https://github.com/dmitriy-bty)** - Thank you for this fix!
 

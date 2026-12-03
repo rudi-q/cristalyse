@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Interaction configuration for charts
 class ChartInteraction {
@@ -33,6 +33,28 @@ class TooltipConfig {
   final double borderRadius;
   final BoxShadow? shadow;
 
+  /// Optional wrapper applied around the whole tooltip (including its
+  /// background container).
+  ///
+  /// Tooltips are shown in an [Overlay] and have no `Material` ancestor. If
+  /// your [builder] uses widgets that need one (such as `ListTile`, `Chip`,
+  /// `InkWell`, or `TextField`), provide it here once instead of in every
+  /// builder:
+  ///
+  /// ```dart
+  /// TooltipConfig(
+  ///   builder: myTooltipBuilder,
+  ///   wrapper: (context, child) => Material(
+  ///     type: MaterialType.transparency,
+  ///     child: child,
+  ///   ),
+  /// )
+  /// ```
+  ///
+  /// It can also be used to provide other ancestors, such as a `Theme` or
+  /// `DefaultTextStyle`.
+  final TooltipWrapper? wrapper;
+
   const TooltipConfig({
     this.builder,
     this.showDelay = const Duration(milliseconds: 100),
@@ -40,9 +62,10 @@ class TooltipConfig {
     this.followPointer = true,
     this.padding = const EdgeInsets.all(8.0),
     this.backgroundColor = const Color(0xFF323232),
-    this.textColor = Colors.white,
+    this.textColor = const Color(0xFFFFFFFF),
     this.borderRadius = 4.0,
     this.shadow,
+    this.wrapper,
   });
 
   static TooltipConfig get defaultConfig => const TooltipConfig(
@@ -120,6 +143,7 @@ class DataPointInfo {
 
 /// Callback typedefs for interaction events
 typedef TooltipBuilder = Widget Function(DataPointInfo point);
+typedef TooltipWrapper = Widget Function(BuildContext context, Widget child);
 typedef HoverCallback = void Function(DataPointInfo? point);
 typedef ClickCallback = void Function(DataPointInfo point);
 typedef PanCallback = void Function(PanInfo info);
@@ -239,7 +263,7 @@ class DefaultTooltips {
     return (DataPointInfo point) {
       return Text(
         point.getDisplayValue(column),
-        style: const TextStyle(color: Colors.white),
+        style: const TextStyle(color: Color(0xFFFFFFFF)),
       );
     };
   }
@@ -257,7 +281,7 @@ class DefaultTooltips {
             padding: const EdgeInsets.symmetric(vertical: 1),
             child: Text(
               '${entry.value}: ${point.getDisplayValue(entry.key)}',
-              style: const TextStyle(color: Colors.white, fontSize: 12),
+              style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 12),
             ),
           );
         }).toList(),
@@ -279,7 +303,7 @@ class DefaultTooltips {
           Text(
             title,
             style: TextStyle(
-              color: accentColor ?? Colors.white,
+              color: accentColor ?? Color(0xFFFFFFFF),
               fontWeight: FontWeight.bold,
               fontSize: 14,
             ),
@@ -293,12 +317,13 @@ class DefaultTooltips {
                 children: [
                   Text(
                     '${entry.value}: ',
-                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                    style:
+                        const TextStyle(color: Color(0xB3FFFFFF), fontSize: 12),
                   ),
                   Text(
                     point.getDisplayValue(entry.key),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFFFFFFFF),
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),

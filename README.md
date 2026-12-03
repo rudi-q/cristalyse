@@ -12,8 +12,8 @@
 </p>
 
 
-[![Flutter support](https://img.shields.io/badge/Flutter-3.13%2B-2cacbf?logo=flutter&logoColor=white&labelColor=145261)](https://flutter.dev/)
-[![Dart support](https://img.shields.io/badge/Dart-3.3.0%2B-2cacbf?logo=dart&logoColor=white&labelColor=145261)](https://dart.dev/)
+[![Flutter support](https://img.shields.io/badge/Flutter-3.27%2B-2cacbf?logo=flutter&logoColor=white&labelColor=145261)](https://flutter.dev/)
+[![Dart support](https://img.shields.io/badge/Dart-3.6.0%2B-2cacbf?logo=dart&logoColor=white&labelColor=145261)](https://dart.dev/)
 [![pub package](https://img.shields.io/pub/v/cristalyse.svg?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse)
 [![pub points](https://img.shields.io/pub/points/cristalyse?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse/score)
 [![likes](https://img.shields.io/pub/likes/cristalyse?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse/score)
@@ -1101,9 +1101,9 @@ chart
 
 ## 🧪 Development Status
 
-**Current Version: 1.17.7** - Production ready with fixed tooltips for interactive legends, bar chart positive/negative value styling, integer-only ticks, pinch/scroll wheel/button-based zoom, tick configuration, optional Y-axis titles in legends, boundary clamping, programmatic pan controller, interactive floating legends, and intelligent axis bounds
+**Current Version: 2.0.0** - Production ready with fixed tooltips for interactive legends, bar chart positive/negative value styling, integer-only ticks, pinch/scroll wheel/button-based zoom, tick configuration, optional Y-axis titles in legends, boundary clamping, programmatic pan controller, interactive floating legends, and intelligent axis bounds
 
-We're shipping progressively! Each release adds new visualization types while maintaining backward compatibility.
+We're shipping progressively! Minor releases add features while maintaining backward compatibility; breaking changes only ship in major versions, with migration notes in the [CHANGELOG](CHANGELOG.md).
 
 - ✅ **v0.1.0** - Scatter plots and basic theming
 - ✅ **v0.2.0** - Line charts and animations
@@ -1132,6 +1132,7 @@ We're shipping progressively! Each release adds new visualization types while ma
 - ✅ **v1.15.0** - **Zoom & pan interactions** with pinch gestures, scroll wheel support, and floating zoom buttons for multi-touch and desktop platforms
 - ✅ **v1.16.0** - **Integer-only ticks** for continuous scales, ensuring clean integer values for count data
 - ✅ **v1.17.0** - **Bar chart positive/negative value styling** with smart rounded corners (`roundOutwardEdges`) and conditional colors (`positiveColor`/`negativeColor`) for financial charts and variance analysis
+- ✅ **v2.0.0** - **Material-free library code** for Flutter 3.50+, removing the deprecated `package:flutter/material.dart` import. **Breaking:** tooltips are no longer wrapped in `Material` (use the new `TooltipConfig.wrapper` if your tooltips use Material widgets), default theme colors are plain `Color` values, zoom buttons show a focus ring instead of an ink ripple, and the minimum is now Flutter 3.27 / Dart 3.6. See the [2.0.0 migration notes](CHANGELOG.md#200---2026-12-03)
 
 ## Support This Project
 

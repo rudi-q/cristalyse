@@ -17,7 +17,7 @@ jobs:
     - name: Setup Flutter
       uses: subosito/flutter-action@v2
       with:
-        flutter-version: '3.41.2'
+        flutter-version: '3.50.1'
         channel: 'stable'
         cache: true
         
@@ -41,3 +41,75 @@ jobs:
       
     - name: Check dependencies
       run: flutter pub deps
+
+  min-version:
+    # Builds Cristalyse the way an app would consume it, on the minimum
+    # Flutter version declared in pubspec.yaml. Dev dependencies (which need
+    # newer SDKs) are not resolved, matching what package users get.
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Setup Flutter (minimum supported version)
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.27.0'
+        channel: 'stable'
+        cache: true
+
+    - name: Create consumer app
+      run: |
+        flutter create --platforms=web --project-name consumer "$RUNNER_TEMP/consumer"
+        cd "$RUNNER_TEMP/consumer"
+        # Add a path dependency by editing pubspec.yaml directly; older pub
+        # versions do not support the `pub add name:{"path":...}` syntax.
+        sed -i "/^dependencies:/a\  cristalyse:\n    path: $GITHUB_WORKSPACE" pubspec.yaml
+        flutter pub get
+        grep -A1 "^  cristalyse:" pubspec.yaml
+        rm -f test/widget_test.dart
+        cat > lib/main.dart <<'DART'
+        import 'package:cristalyse/cristalyse.dart';
+        import 'package:flutter/widgets.dart';
+
+        Widget buildChart() => CristalyseChart()
+            .data([
+              {'x': 1, 'y': 2},
+              {'x': 2, 'y': 3},
+            ])
+            .mapping(x: 'x', y: 'y')
+            .geomPoint()
+            .build();
+
+        void main() => runApp(
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: buildChart(),
+              ),
+            );
+        DART
+        cat > test/smoke_test.dart <<'DART'
+        import 'package:consumer/main.dart';
+        import 'package:flutter/widgets.dart';
+        import 'package:flutter_test/flutter_test.dart';
+
+        void main() {
+          testWidgets('chart renders on minimum Flutter', (tester) async {
+            await tester.pumpWidget(Directionality(
+              textDirection: TextDirection.ltr,
+              child: buildChart(),
+            ));
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+          });
+        }
+        DART
+
+    - name: Run smoke test (native compile path)
+      working-directory: ${{ runner.temp }}/consumer
+      run: flutter test
+
+    - name: Build for web (web compile path)
+      working-directory: ${{ runner.temp }}/consumer
+      run: flutter build web

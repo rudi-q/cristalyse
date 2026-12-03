@@ -26,7 +26,7 @@ If you prefer to add the dependency manually, update your `pubspec.yaml`:
 dependencies:
   flutter:
     sdk: flutter
-  cristalyse: ^1.17.7  # Latest version
+  cristalyse: ^2.0.0  # Latest version
 ```
 
 Then run:
@@ -81,16 +81,16 @@ Cristalyse works on all Flutter-supported platforms:
     <Icon icon="check" /> Safari
   </Card>
   <Card title="Framework" icon="code">
-    <Icon icon="check" /> Flutter 1.17+  
-    <Icon icon="check" /> Dart 3.0+  
+    <Icon icon="check" /> Flutter 3.27+  
+    <Icon icon="check" /> Dart 3.6+  
     <Icon icon="check" /> Null Safety
   </Card>
 </CardGroup>
 
 ## Requirements
 
-- **Flutter SDK**: 1.17.0 or higher
-- **Dart SDK**: 3.0.0 or higher
+- **Flutter SDK**: 3.27.0 or higher
+- **Dart SDK**: 3.6.0 or higher
 - **Platforms**: iOS, Android, Web, Windows, macOS, Linux
 
 ## Dependencies
@@ -105,6 +105,7 @@ Cristalyse has minimal dependencies to keep your app lightweight:
 
 | Version | Release Date | Key Features |
 |---------|-------------|--------------|
+| 2.0.0 | December 2026 | Material-free library code for Flutter 3.50+, `TooltipConfig.wrapper`, and minimum Flutter 3.27 (breaking: see updates) |
 | 1.17.7 | November 2026 | Fixed single-slice pie and donut charts disappearing after the enter animation |
 | 1.17.6 | April 2026 | Fixed tooltip flickering when moving the mouse over the same data point |
 | 1.17.5 | February 2026 | Dynamic chart padding optimization, memory leak patches, and geometry color priority fixes |
@@ -165,7 +166,7 @@ Now that you have Cristalyse installed, let's create your first chart:
 
 <AccordionGroup>
   <Accordion title="Pub get fails">
-    Make sure you're running Flutter 1.17+ and Dart 3.0+:
+    Make sure you're running Flutter 3.27+ and Dart 3.6+:
     ```bash
     flutter --version
     dart --version

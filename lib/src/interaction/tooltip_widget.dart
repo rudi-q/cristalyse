@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'chart_interactions.dart';
 
@@ -258,14 +258,15 @@ class _TooltipPositioned extends AnimatedWidget {
         child: AnimatedBuilder(
           animation: Listenable.merge([fadeAnimation, scaleAnimation]),
           builder: (context, child) {
+            final Widget tooltip = _TooltipContainer(
+              config: config,
+              child: this.child,
+            );
             return Opacity(
               opacity: fadeAnimation.value,
               child: Transform.scale(
                 scale: scaleAnimation.value,
-                child: Material(
-                  color: Colors.transparent,
-                  child: _TooltipContainer(config: config, child: this.child),
-                ),
+                child: config.wrapper?.call(context, tooltip) ?? tooltip,
               ),
             );
           },
@@ -293,12 +294,12 @@ class _TooltipContainer extends StatelessWidget {
             ? [config.shadow!]
             : [
                 const BoxShadow(
-                  color: Colors.black54,
+                  color: Color(0x8A000000),
                   blurRadius: 8.0,
                   offset: Offset(0, 2),
                 ),
               ],
-        border: Border.all(color: Colors.white24, width: 1),
+        border: Border.all(color: Color(0x3DFFFFFF), width: 1),
       ),
       constraints: const BoxConstraints(
         minWidth: 50,
