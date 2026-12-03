@@ -5,8 +5,8 @@ Thanks for your interest in making Cristalyse better! We're building the grammar
 ## 🚀 Quick Start for Contributors
 
 ### Prerequisites
-- Flutter 1.17.0+ (we support a wide range!)
-- Dart 3.7.0+
+- Flutter 3.47+ to run the tests and example app (they use `material_ui`). The package itself supports Flutter 3.27+, which CI checks separately.
+- Dart 3.13+ (bundled with Flutter 3.47+)
 - Git
 - A code editor (VS Code, Android Studio, IntelliJ)
 

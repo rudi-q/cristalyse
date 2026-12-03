@@ -13,7 +13,7 @@
 
 
 [![Flutter support](https://img.shields.io/badge/Flutter-3.27%2B-2cacbf?logo=flutter&logoColor=white&labelColor=145261)](https://flutter.dev/)
-[![Dart support](https://img.shields.io/badge/Dart-3.3.0%2B-2cacbf?logo=dart&logoColor=white&labelColor=145261)](https://dart.dev/)
+[![Dart support](https://img.shields.io/badge/Dart-3.6.0%2B-2cacbf?logo=dart&logoColor=white&labelColor=145261)](https://dart.dev/)
 [![pub package](https://img.shields.io/pub/v/cristalyse.svg?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse)
 [![pub points](https://img.shields.io/pub/points/cristalyse?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse/score)
 [![likes](https://img.shields.io/pub/likes/cristalyse?color=2cacbf&labelColor=145261)](https://pub.dev/packages/cristalyse/score)
