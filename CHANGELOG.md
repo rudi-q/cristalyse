@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.1 - 2026-12-03
+
+#### 🐛 Bug Fixes
+
+**Ordinal Axis Label Overlap Fix** (resolves [#101](https://github.com/rudi-q/cristalyse/issues/101)):
+- **Fixed overlapping last label:** When an ordinal (categorical) axis has more categories than fit, Cristalyse shows every nth label and always includes the last category. That last label could land right next to the previous one — e.g. "Nov" and "Dec" on a 12-month bar chart about 370 px wide — and the two overlapped.
+- **Smarter Last Label:** If the last category falls less than one step after the previous label, it now replaces that label instead of being added next to it. Whenever two or more labels fit, they are never closer than one step apart, and the axis still always starts on the first category and ends on the last. If only one label fits, both the first and last categories stay visible (as before), so those two can still sit close together on very narrow axes.
+- **No Change When Labels Fit:** Axes with room for every category are unaffected.
+
+**Quality Assurance:**
+- New regression tests, including a sweep over 59 category counts and 31 axis widths.
+- 312 tests pass.
+- No API changes; fully backward compatible with 2.0.0.
+
+---
+
 ## 2.0.0 - 2026-12-03
 
 > ### 💥 Breaking changes
